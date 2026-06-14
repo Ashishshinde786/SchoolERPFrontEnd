@@ -1,0 +1,99 @@
+<app-shell>
+  <div class="page-wrapper">
+    <div class="page-header">
+      <h1>Master Management</h1>
+      <p>Manage master types and their associated data entries.</p>
+    </div>
+
+    <div class="master-grid">
+      <div class="card">
+        <div class="card-header">⚙️ Create Master Type</div>
+        <div class="card-body">
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label>Code</label>
+            <input class="form-control" placeholder="e.g. GENDER" [(ngModel)]="typeForm.code" />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label>Name</label>
+            <input class="form-control" placeholder="e.g. Gender Types" [(ngModel)]="typeForm.name" />
+          </div>
+          <button class="btn btn-success" (click)="saveMasterType()">💾 Save Type</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">📌 Create Master Data</div>
+        <div class="card-body">
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label>Code</label>
+            <input class="form-control" placeholder="e.g. MALE" [(ngModel)]="dataForm.code" />
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label>Value</label>
+            <input class="form-control" placeholder="e.g. Male" [(ngModel)]="dataForm.value" />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label>Master Type</label>
+            <select class="form-select" [(ngModel)]="dataForm.masterTypeId">
+              <option [value]="0">Select type</option>
+              @for (type of masterTypes(); track type.id) {
+                <option [value]="type.id">{{ type.name }}</option>
+              }
+            </select>
+          </div>
+          <button class="btn btn-success" (click)="saveMasterData()">💾 Save Data</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        📋 Master Types
+        <span style="margin-left:auto; font-size:12px; font-weight:400; color:#64748b;">
+          Click a row to view its data
+        </span>
+      </div>
+      <div class="card-body" style="padding: 0;">
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Code</th><th>Name</th></tr></thead>
+            <tbody>
+              @for (type of masterTypes(); track type.id) {
+                <tr class="type-row" (click)="loadMasterData(type.id)">
+                  <td><code>{{ type.code }}</code></td>
+                  <td style="font-weight:500;">{{ type.name }}</td>
+                </tr>
+              } @empty {
+                <tr><td colspan="2"><div class="empty-state"><div class="empty-icon">⚙️</div><p>No master types yet.</p></div></td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    @if (masterData().length > 0 || selectedTypeId > 0) {
+      <div class="card">
+        <div class="card-header">📁 Master Data Entries</div>
+        <div class="card-body" style="padding: 0;">
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Code</th><th>Value</th><th>Type</th></tr></thead>
+              <tbody>
+                @for (item of masterData(); track item.id) {
+                  <tr>
+                    <td><code>{{ item.code }}</code></td>
+                    <td style="font-weight:500;">{{ item.value }}</td>
+                    <td>{{ item.masterType?.name || '—' }}</td>
+                  </tr>
+                } @empty {
+                  <tr><td colspan="3"><div class="empty-state"><div class="empty-icon">📁</div><p>No data entries for this type.</p></div></td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</app-shell>

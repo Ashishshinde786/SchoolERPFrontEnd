@@ -1,0 +1,54 @@
+<app-shell>
+  <div class="page-wrapper">
+    <div class="page-header">
+      <h1>Students</h1>
+      <p>All enrolled students across all academic years.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        👨‍🎓 Student Directory
+        <span style="margin-left:auto; font-size:12px; font-weight:400; color:#64748b;">
+          {{ students().length }} enrolled
+        </span>
+      </div>
+      <div class="card-body" style="padding: 0;">
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Admission No.</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>Gender</th>
+                <th>Academic Year</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (student of students(); track student.id) {
+                <tr>
+                  <td><code>{{ student.admissionNo }}</code></td>
+                  <td style="font-weight: 500;">{{ student.studentName }}</td>
+                  <td style="color: #64748b;">{{ student.email || '—' }}</td>
+                  <td>{{ student.mobile }}</td>
+                  <td>{{ student.gender || '—' }}</td>
+                  <td>{{ student.academicYear || '—' }}</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="6">
+                    <div class="empty-state">
+                      <div class="empty-icon">👨‍🎓</div>
+                      <p>No students found. Approve admissions to enrol students.</p>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-shell>

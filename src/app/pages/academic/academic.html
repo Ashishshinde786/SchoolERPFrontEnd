@@ -1,0 +1,231 @@
+<app-shell>
+  <div class="page-wrapper">
+    <div class="page-header">
+      <h1>Academic Setup</h1>
+      <p>Manage academic years, courses, classes, sections, and subjects.</p>
+    </div>
+
+    <div class="tab-nav">
+      @for (tab of tabs; track tab.key) {
+        <button
+          class="tab-btn"
+          [class.active]="activeTab() === tab.key"
+          (click)="activeTab.set(tab.key)"
+        >
+          {{ tab.icon }} {{ tab.label }}
+        </button>
+      }
+    </div>
+
+    <!-- ─── Academic Years ─── -->
+    @if (activeTab() === 'years') {
+      <div class="card">
+        <div class="card-header">📅 Add Academic Year</div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Year Name</label>
+              <input class="form-control" placeholder="e.g. 2025-26" [(ngModel)]="yearForm.name" />
+            </div>
+          </div>
+          <label class="checkbox-row" style="margin-bottom: 16px;">
+            <input type="checkbox" [(ngModel)]="yearForm.isCurrent" />
+            Mark as current year
+          </label>
+          <button class="btn btn-success" (click)="createYear()">💾 Save Year</button>
+          <hr />
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Year</th><th>Status</th></tr></thead>
+              <tbody>
+                @for (y of years(); track y.id) {
+                  <tr>
+                    <td style="font-weight:500;">{{ y.name }}</td>
+                    <td>
+                      @if (y.isCurrent) {
+                        <span class="badge badge-current">✓ Current</span>
+                      } @else {
+                        <span style="color:#94a3b8; font-size:13px;">—</span>
+                      }
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr><td colspan="2"><div class="empty-state"><div class="empty-icon">📅</div><p>No academic years added yet.</p></div></td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- ─── Courses ─── -->
+    @if (activeTab() === 'courses') {
+      <div class="card">
+        <div class="card-header">🎓 Add Course</div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Course Code</label>
+              <input class="form-control" placeholder="e.g. BSC" [(ngModel)]="courseForm.courseCode" />
+            </div>
+            <div class="form-group">
+              <label>Course Name</label>
+              <input class="form-control" placeholder="e.g. Bachelor of Science" [(ngModel)]="courseForm.courseName" />
+            </div>
+            <div class="form-group">
+              <label>Course Type</label>
+              <input class="form-control" placeholder="e.g. Undergraduate" [(ngModel)]="courseForm.courseType" />
+            </div>
+          </div>
+          <button class="btn btn-success" (click)="createCourse()">💾 Save Course</button>
+          <hr />
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Code</th><th>Name</th><th>Type</th></tr></thead>
+              <tbody>
+                @for (c of courses(); track c.id) {
+                  <tr>
+                    <td><code>{{ c.courseCode }}</code></td>
+                    <td style="font-weight:500;">{{ c.courseName }}</td>
+                    <td>{{ c.courseType || '—' }}</td>
+                  </tr>
+                } @empty {
+                  <tr><td colspan="3"><div class="empty-state"><div class="empty-icon">🎓</div><p>No courses added yet.</p></div></td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- ─── Classes ─── -->
+    @if (activeTab() === 'classes') {
+      <div class="card">
+        <div class="card-header">🏫 Add Class</div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Class Name</label>
+              <input class="form-control" placeholder="e.g. Class 10" [(ngModel)]="classForm.className" />
+            </div>
+            <div class="form-group">
+              <label>Course</label>
+              <select class="form-select" [(ngModel)]="classForm.courseId">
+                <option [value]="0">Select course</option>
+                @for (c of courses(); track c.id) {
+                  <option [value]="c.id">{{ c.courseName }}</option>
+                }
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-success" (click)="createClass()">💾 Save Class</button>
+          <hr />
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Class Name</th><th>Course</th></tr></thead>
+              <tbody>
+                @for (cl of classes(); track cl.id) {
+                  <tr>
+                    <td style="font-weight:500;">{{ cl.className }}</td>
+                    <td>{{ cl.course?.courseName || '—' }}</td>
+                  </tr>
+                } @empty {
+                  <tr><td colspan="2"><div class="empty-state"><div class="empty-icon">🏫</div><p>No classes added yet.</p></div></td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- ─── Sections ─── -->
+    @if (activeTab() === 'sections') {
+      <div class="card">
+        <div class="card-header">🚪 Add Section</div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Section Name</label>
+              <input class="form-control" placeholder="e.g. Section A" [(ngModel)]="sectionForm.sectionName" />
+            </div>
+            <div class="form-group">
+              <label>Class</label>
+              <select class="form-select" [(ngModel)]="sectionForm.classId">
+                <option [value]="0">Select class</option>
+                @for (cl of classes(); track cl.id) {
+                  <option [value]="cl.id">{{ cl.className }}</option>
+                }
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-success" (click)="createSection()">💾 Save Section</button>
+          <hr />
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Section</th><th>Class</th></tr></thead>
+              <tbody>
+                @for (s of sections(); track s.id) {
+                  <tr>
+                    <td style="font-weight:500;">{{ s.sectionName }}</td>
+                    <td>{{ s.academicClass?.className || '—' }}</td>
+                  </tr>
+                } @empty {
+                  <tr><td colspan="2"><div class="empty-state"><div class="empty-icon">🚪</div><p>No sections added yet.</p></div></td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- ─── Subjects ─── -->
+    @if (activeTab() === 'subjects') {
+      <div class="card">
+        <div class="card-header">📚 Add Subject</div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Subject Code</label>
+              <input class="form-control" placeholder="e.g. MATH01" [(ngModel)]="subjectForm.subjectCode" />
+            </div>
+            <div class="form-group">
+              <label>Subject Name</label>
+              <input class="form-control" placeholder="e.g. Mathematics" [(ngModel)]="subjectForm.subjectName" />
+            </div>
+            <div class="form-group">
+              <label>Class</label>
+              <select class="form-select" [(ngModel)]="subjectForm.classId">
+                <option [value]="0">Select class</option>
+                @for (cl of classes(); track cl.id) {
+                  <option [value]="cl.id">{{ cl.className }}</option>
+                }
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-success" (click)="createSubject()">💾 Save Subject</button>
+          <hr />
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Code</th><th>Name</th><th>Class</th></tr></thead>
+              <tbody>
+                @for (s of subjects(); track s.id) {
+                  <tr>
+                    <td><code>{{ s.subjectCode }}</code></td>
+                    <td style="font-weight:500;">{{ s.subjectName }}</td>
+                    <td>{{ s.academicClass?.className || '—' }}</td>
+                  </tr>
+                } @empty {
+                  <tr><td colspan="3"><div class="empty-state"><div class="empty-icon">📚</div><p>No subjects added yet.</p></div></td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</app-shell>

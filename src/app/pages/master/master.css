@@ -1,0 +1,21 @@
+@import '../../shared/page.css';
+
+.master-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .master-grid { grid-template-columns: 1fr; }
+}
+
+.type-row {
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.type-row:hover td {
+  background: #f5f3ff;
+  color: #4f46e5;
+}

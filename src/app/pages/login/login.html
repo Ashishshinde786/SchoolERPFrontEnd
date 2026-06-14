@@ -1,0 +1,78 @@
+<div class="login-wrapper">
+  <!-- Left branding panel -->
+  <div class="login-left">
+    <div class="brand-wrap">
+      <div class="brand-icon-wrap">🏫</div>
+      <h1>School ERP</h1>
+      <p class="tagline">A unified platform for academics,<br>admissions, and school finance.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature-item">
+        <span class="feature-icon">🎓</span>
+        <div class="feature-text">
+          <strong>Academic Management</strong>
+          <span>Classes, courses, and curriculum</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">👨‍🎓</span>
+        <div class="feature-text">
+          <strong>Student Admissions</strong>
+          <span>Applications and enrolments</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">💰</span>
+        <div class="feature-text">
+          <strong>Fee & Payments</strong>
+          <span>Fee structures and receipts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right login panel -->
+  <div class="login-right">
+    <div class="login-card">
+      <div class="card-eyebrow">Welcome back</div>
+      <h2>Sign in to your account</h2>
+      <p class="subtitle">Enter your credentials to access the admin panel.</p>
+
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <div class="input-wrap">
+          <span class="input-icon">✉️</span>
+          <input
+            id="email"
+            type="email"
+            placeholder="admin@school.edu"
+            [(ngModel)]="email"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter your password"
+            [(ngModel)]="password"
+            (keyup.enter)="login()"
+          />
+        </div>
+      </div>
+
+      <button class="login-btn" (click)="login()">
+        Sign in →
+      </button>
+
+      <div class="login-footer">
+        School ERP Management System · v1.0.0
+      </div>
+    </div>
+  </div>
+</div>

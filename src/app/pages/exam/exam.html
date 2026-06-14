@@ -1,0 +1,80 @@
+<app-shell>
+  <div class="page-wrapper">
+    <div class="page-header">
+      <h1>Exam Management</h1>
+      <p>Create exams and manage student marks and results.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">📚 Create Exam</div>
+      <div class="card-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Exam Code *</label>
+            <input class="form-control" placeholder="e.g. MID-2025" [(ngModel)]="examForm.examCode" />
+          </div>
+          <div class="form-group">
+            <label>Exam Name *</label>
+            <input class="form-control" placeholder="e.g. Mid Term Exam" [(ngModel)]="examForm.examName" />
+          </div>
+          <div class="form-group">
+            <label>Exam Type</label>
+            <input class="form-control" placeholder="e.g. Mid Term, Final" [(ngModel)]="examForm.examType" />
+          </div>
+          <div class="form-group">
+            <label>Academic Year</label>
+            <input class="form-control" placeholder="e.g. 2025-26" [(ngModel)]="examForm.academicYear" />
+          </div>
+          <div class="form-group">
+            <label>Total Marks</label>
+            <input class="form-control" type="number" min="1" [(ngModel)]="examForm.totalMarks" />
+          </div>
+          <div class="form-group">
+            <label>Passing Marks</label>
+            <input class="form-control" type="number" min="1" [(ngModel)]="examForm.passingMarks" />
+          </div>
+        </div>
+        <button class="btn btn-success" (click)="saveExam()">💾 Save Exam</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        📋 Exam List
+        <span style="margin-left:auto; font-size:12px; font-weight:400; color:#64748b;">
+          {{ exams().length }} total
+        </span>
+      </div>
+      <div class="card-body" style="padding: 0;">
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Code</th><th>Name</th><th>Type</th><th>Year</th><th>Total Marks</th><th>Passing Marks</th></tr>
+            </thead>
+            <tbody>
+              @for (exam of exams(); track exam.id) {
+                <tr>
+                  <td><code>{{ exam.examCode }}</code></td>
+                  <td style="font-weight: 500;">{{ exam.examName }}</td>
+                  <td>{{ exam.examType || '—' }}</td>
+                  <td>{{ exam.academicYear || '—' }}</td>
+                  <td>{{ exam.totalMarks }}</td>
+                  <td>{{ exam.passingMarks }}</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="6">
+                    <div class="empty-state">
+                      <div class="empty-icon">📚</div>
+                      <p>No exams created yet.</p>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-shell>

@@ -1,0 +1,70 @@
+<app-shell>
+  <div class="page-wrapper">
+    <div class="page-header">
+      <h1>Fee Management</h1>
+      <p>Create and manage fee structures for all classes.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">💰 Create Fee Structure</div>
+      <div class="card-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Fee Code *</label>
+            <input class="form-control" placeholder="e.g. TUT-FEE" [(ngModel)]="feeForm.feeCode" />
+          </div>
+          <div class="form-group">
+            <label>Fee Name *</label>
+            <input class="form-control" placeholder="e.g. Tuition Fee" [(ngModel)]="feeForm.feeName" />
+          </div>
+          <div class="form-group">
+            <label>Fee Type</label>
+            <input class="form-control" placeholder="e.g. Annual, Monthly" [(ngModel)]="feeForm.feeType" />
+          </div>
+          <div class="form-group">
+            <label>Amount (₹) *</label>
+            <input class="form-control" type="number" min="0" placeholder="0" [(ngModel)]="feeForm.amount" />
+          </div>
+        </div>
+        <button class="btn btn-success" (click)="saveFee()">💾 Save Fee Structure</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        📋 Fee Structures
+        <span style="margin-left:auto; font-size:12px; font-weight:400; color:#64748b;">
+          {{ feeStructures().length }} total
+        </span>
+      </div>
+      <div class="card-body" style="padding: 0;">
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Code</th><th>Name</th><th>Type</th><th>Amount</th></tr>
+            </thead>
+            <tbody>
+              @for (fee of feeStructures(); track fee.id) {
+                <tr>
+                  <td><code>{{ fee.feeCode }}</code></td>
+                  <td style="font-weight: 500;">{{ fee.feeName }}</td>
+                  <td>{{ fee.feeType || '—' }}</td>
+                  <td style="font-weight: 700; color: #059669;">₹{{ fee.amount | number }}</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="4">
+                    <div class="empty-state">
+                      <div class="empty-icon">💰</div>
+                      <p>No fee structures created yet.</p>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-shell>

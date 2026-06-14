@@ -1,0 +1,29 @@
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon-wrap">🏫</div>
+    <div class="logo-text">
+      <h2>School ERP</h2>
+      <span>Management System</span>
+    </div>
+  </div>
+
+  <div class="sidebar-section-label">Main Menu</div>
+
+  <nav class="sidebar-menu">
+    @for (menu of menus; track menu.route) {
+      <a
+        [routerLink]="menu.route"
+        routerLinkActive="active-link"
+        class="menu-item"
+      >
+        <span class="menu-icon">{{ menu.icon }}</span>
+        <span>{{ menu.title }}</span>
+      </a>
+    }
+  </nav>
+
+  <div class="sidebar-footer">
+    <span style="color:#334155; font-size:11px;">School ERP</span>
+    <span class="version">v1.0.0</span>
+  </div>
+</div>
